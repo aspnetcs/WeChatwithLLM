@@ -1,0 +1,84 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30rpx;
+  box-sizing: border-box;
+}
+
+.captcha-wrapper {
+  position: relative;
+  width: 620rpx; /* 根据背景图宽度调整，后端返回图片宽310px，小程序rpx适配，按2倍显示 */
+  height: 310rpx;
+  background-color: #f0f0f0;
+  border-radius: 12rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.1);
+}
+
+.background {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.puzzle-piece {
+  position: absolute;
+  left: 0;
+  top: 240rpx; /* 后端y=120，小程序按2倍显示 */
+  width: 100rpx; /* 50*2 */
+  height: 100rpx;
+  pointer-events: auto; /* 允许拖动 */
+  z-index: 10;
+  touch-action: none; /* 禁止默认滚动/缩放 */
+}
+
+.puzzle-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.slider-track {
+  height: 8rpx;
+  background-color: #e0e0e0;
+  border-radius: 4rpx;
+  margin-top: 30rpx;
+  position: relative;
+}
+
+.slider-fill {
+  height: 100%;
+  background-color: #07c160;
+  border-radius: 4rpx;
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: space-around;
+  width: 620rpx;
+  margin-top: 40rpx;
+}
+
+.refresh-btn, .verify-btn {
+  width: 260rpx;
+  font-size: 28rpx;
+}
+
+.verify-btn[disabled] {
+  opacity: 0.5;
+}
+
+.result-message {
+  margin-top: 30rpx;
+  font-size: 32rpx;
+}
+
+.success {
+  color: #07c160;
+}
+
+.fail {
+  color: #ff4d4f;
+}

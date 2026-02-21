@@ -1,0 +1,35 @@
+<view class="container">
+  <!-- 验证码区域 -->
+  <view class="captcha-wrapper">
+    <!-- 背景图（带缺口） -->
+    <image class="background" src="{{bgImage}}" mode="aspectFill" bindload="onBgLoaded"></image>
+    
+    <!-- 拼图块（可拖动） -->
+    <view 
+      class="puzzle-piece" 
+      style="left: {{pieceLeft}}px; top: {{pieceTop}}px; width: {{pieceWidth}}px; height: {{pieceHeight}}px;"
+      bindtouchstart="onTouchStart"
+      bindtouchmove="onTouchMove"
+      bindtouchend="onTouchEnd"
+      hidden="{{!puzzleImage}}"
+    >
+      <image class="puzzle-image" src="{{puzzleImage}}" mode="aspectFill"></image>
+    </view>
+  </view>
+
+  <!-- 滑块轨道（用于视觉提示） -->
+  <view class="slider-track" style="width: {{bgWidth}}px;">
+    <view class="slider-fill" style="width: {{pieceLeft}}px;"></view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-buttons">
+    <button class="refresh-btn" bindtap="refreshCaptcha" loading="{{loading}}">刷新验证码</button>
+    <button class="verify-btn" bindtap="manualVerify" disabled="{{!dragFinished}}" loading="{{verifying}}">确认验证</button>
+  </view>
+
+  <!-- 验证结果提示 -->
+  <view class="result-message" wx:if="{{resultMessage}}">
+    <text class="{{resultSuccess ? 'success' : 'fail'}}">{{resultMessage}}</text>
+  </view>
+</view>
